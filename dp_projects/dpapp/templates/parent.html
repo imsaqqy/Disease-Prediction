@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disease Prediction</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <style>
+    .hero {
+      background: linear-gradient(120deg, #17a2b8 60%, #fff 100%);
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .quick-cards .card:hover {
+      transform: translateY(-7px) scale(1.05);
+      box-shadow: 0 2rem 2rem rgba(0,0,0,0.12);
+      transition: 0.25s;
+      cursor: pointer;
+    }
+    #toTopBtn {
+      display:none;
+      position:fixed;
+      bottom:30px;
+      right:30px;
+      z-index:99;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <!-- Header -->
+    <div class="row bg-info text-light text-center fs-1 p-1">
+      <div class="col">Disease Prediction System</div>
+    </div>
+    <!-- Navbar -->
+    <div class="row mt-2">
+      <div class="col">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+          <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'index'%}">DPS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="{%url 'index'%}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{%url 'prediction'%}">Disease Prediction</a></li>
+                <li class="nav-item"><a class="nav-link" href="{%url 'fprediction'%}">File Prediction</a></li>
+                <li class="nav-item"><a class="nav-link" href="{%url 'history'%}">Prediction History</a></li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                    More
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">FAQ</a></li>
+                    <li><a class="dropdown-item" href="#">Contact</a></li>
+                  </ul>
+                </li>
+              </ul>
+              <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                <button class="btn btn-outline-success" type="submit">Search</button>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <!-- Hero with dynamic greeting -->
+    <div class="row mt-4">
+      <div class="col-12">
+       
+        <div class="hero p-4 shadow-sm">
+          <div class="row w-100">
+            <div class="col-lg-7 d-flex flex-column justify-content-center">
+              <h1 class="display-5 mb-3 animated fadeInDown"><span id="greeting"></span> Welcome to <span class="text-warning">DPS</span>!</h1>
+              <p class="lead">Predict diseases instantly using advanced AI models. Start by entering your symptoms or upload your data file.</p>
+              <div>
+                <a href="#" class="btn btn-warning btn-lg me-2 mb-2" data-bs-toggle="tooltip" title="Predict using symptoms!">Disease Prediction</a>
+                <a href="#" class="btn btn-outline-light btn-lg mb-2" data-bs-toggle="tooltip" title="Upload your file for bulk prediction">File Prediction</a>
+              </div>
+            </div>
+            <div class="col-lg-5 d-flex align-items-center justify-content-center mt-4 mt-lg-0">
+              <img src="{% static 'images/img.jpg' %}" class="img-fluid rounded shadow" style="max-height:230px;" alt="DPS Hero">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Quick action cards -->
+    <div class="row mt-4 quick-cards">
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow h-100" onclick="window.location.href='#'">
+          <div class="card-body text-center">
+            <i class="bi bi-prescription2 display-3 text-info"></i>
+            <h5 class="card-title mt-2 text-info">Disease Prediction</h5>
+            <p>Enter symptoms, get instant AI-driven diagnosis!</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow h-100" onclick="window.location.href='#'">
+          <div class="card-body text-center">
+            <i class="bi bi-upload display-3 text-success"></i>
+            <h5 class="card-title mt-2 text-success">File Prediction</h5>
+            <p>Upload CSV/Excel for batch prediction results.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow h-100" onclick="window.location.href='#'">
+          <div class="card-body text-center">
+            <i class="bi bi-clock-history display-3 text-primary"></i>
+            <h5 class="card-title mt-2 text-primary">Prediction History</h5>
+            <p>View your previous prediction queries and results.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Stats Counter Section -->
+    <div class="row mt-2">
+        <div class="col-sm-12" style="height: auto;min-height: 600px;">
+        {% block body %}
+        
+        {% endblock body %}
+        </div>
+    </div>
+    <!-- Feedback and Footer -->
+    <div class="row">
+      <div class="col-sm-6 bg-primary text-center text-light fs-5 py-3">
+        &copy; 2025 DPS &middot;
+        <a class="text-reset" href="#" data-bs-toggle="modal" data-bs-target="#feedbackModal">Feedback</a>
+      </div>
+      <div class="col-sm-6 bg-dark text-center text-light fs-5 py-3">
+        Developed by: Mohammad Ashraf
+        &nbsp; <a href="https://www.linkedin.com/in/md-saqlain3177/" class="ms-2 text-info" data-bs-toggle="tooltip" title="Follow on LinkedIn"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+    <!-- To Top button -->
+    <button id="toTopBtn" type="button" class="btn btn-info btn-lg rounded-circle shadow"><i class="bi bi-chevron-up"></i></button>
+  </div>
+
+  <!-- Feedback Modal -->
+  <div class="modal fade" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="feedbackModalLabel">Feedback</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <textarea class="form-control" placeholder="Provide your experience or suggestions..." required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+    
+  <!-- Bootstrap + JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom JS for dynamic content and interactivity -->
+  <script>
+    // Dynamic Greeting
+    function getGreeting() {
+      let h=new Date().getHours();
+      if (h<12) return "Good morning,";
+      else if (h<18) return "Good afternoon,";
+      else return "Good evening,";
+    }
+    document.getElementById("greeting").innerText = getGreeting();
+
+    // Animate Counter (simulate stat count, replace with backend data as needed)
+    let count = 1658; // Placeholder for number of predictions done
+    let i = 0;
+    function animateCounter() {
+      let el = document.getElementById("counter");
+      let step = Math.ceil(count/100);
+      let interval = setInterval(()=>{
+        i += step;
+        if (i>=count) { el.textContent = count; clearInterval(interval);}
+        else el.textContent = i;
+      },10);
+    }
+    animateCounter();
+
+    // Tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (el) { return new bootstrap.Tooltip(el) });
+
+    // Scroll to top button
+    let btn = document.getElementById("toTopBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200)
+        btn.style.display = "block";
+      else btn.style.display = "none";
+    };
+    btn.onclick = function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+  </script>
+</body>
+</html>
